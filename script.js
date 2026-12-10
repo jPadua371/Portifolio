@@ -430,7 +430,7 @@ function initDirectionalButtonFill() {
 }
 
 /* =========================================================
-   5. CURSOR PERSONALIZADO, MAGNETISMO NA LOGO & HERO PARALLAX
+   5. CURSOR PERSONALIZADO, MAGNETISMO NA LOGO & MARQUEE DO HERO
 ========================================================= */
 (function initCursorAndHeroFX() {
   const isFinePointer = window.matchMedia("(pointer: fine)").matches;
@@ -441,7 +441,6 @@ function initDirectionalButtonFill() {
   const hero = document.getElementById("hero");
   const spotlight = document.getElementById("heroSpotlight");
   const stage = document.getElementById("portraitStage");
-  const sheen = document.getElementById("portraitSheen");
 
   if (isFinePointer && !prefersReduced && dot && ring) {
     document.documentElement.classList.add("has-custom-cursor");
@@ -524,6 +523,7 @@ function initDirectionalButtonFill() {
     });
   }
 
+
   // Efeito Magnético aplicado apenas na marca (.brand.magnetic)
   if (!prefersReduced && isFinePointer) {
     document.querySelectorAll(".brand.magnetic").forEach((el) => {
@@ -568,38 +568,6 @@ function initDirectionalButtonFill() {
     );
     heroVisObserver.observe(hero);
   }
-
-  // Tilt 3D na Foto + Parallax inverso nas faixas SCALLORA
-  if (stage && !prefersReduced) {
-    stage.addEventListener("mousemove", (e) => {
-      if (window.innerWidth <= 640) return;
-
-      const rect = stage.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width;
-      const relY = (e.clientY - rect.top) / rect.height;
-
-      const rotateY = (relX - 0.5) * 9;
-      const rotateX = (0.5 - relY) * 8;
-
-      stage.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-
-      const bgTx = (0.5 - relX) * 28;
-      const bgTy = (0.5 - relY) * 24;
-      stage.style.setProperty("--tx", `${bgTx.toFixed(1)}px`);
-      stage.style.setProperty("--ty", `${bgTy.toFixed(1)}px`);
-
-      if (sheen) {
-        sheen.style.setProperty("--px", `${(relX * 100).toFixed(1)}%`);
-        sheen.style.setProperty("--py", `${(relY * 100).toFixed(1)}%`);
-      }
-    });
-
-    stage.addEventListener("mouseleave", () => {
-      stage.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
-      stage.style.setProperty("--tx", "0px");
-      stage.style.setProperty("--ty", "0px");
-    });
-  }
 })();
 
 /* =========================================================
@@ -612,11 +580,32 @@ function initDirectionalButtonFill() {
   const mainContent = document.getElementById("main-content");
   const siteFooter = document.getElementById("contato");
 
+  const scrollProgress = document.getElementById("scrollProgress");
+  const backToTop = document.getElementById("backToTop");
+  let scrollTicking = false;
+
+  function onScrollFrame() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    siteHeader.classList.toggle("is-scrolled", y > 40);
+    if (scrollProgress) {
+      scrollProgress.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : "0");
+    }
+    if (backToTop) backToTop.classList.toggle("is-visible", y > window.innerHeight * 0.9);
+    scrollTicking = false;
+  }
+
   window.addEventListener(
     "scroll",
-    () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 40),
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScrollFrame);
+      }
+    },
     { passive: true }
   );
+  onScrollFrame();
 
   function setMobileMenu(open) {
     if (!menuToggle || !mobileDrawer) return;
@@ -653,7 +642,7 @@ function initDirectionalButtonFill() {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 640 && menuToggle.getAttribute("aria-expanded") === "true") {
+      if (window.innerWidth > 960 && menuToggle.getAttribute("aria-expanded") === "true") {
         setMobileMenu(false);
       }
     });
@@ -1126,15 +1115,94 @@ const copyEmailBtn = document.getElementById("copyEmailBtn");
 if (copyEmailBtn) {
   const labelSpan = copyEmailBtn.querySelector(".btn-text");
   copyEmailBtn.addEventListener("click", async () => {
+    const email = "joao.padua@aluno.cps.sp.gov.br";
     try {
-      await navigator.clipboard.writeText("joaopedro.padua@aluno.cps.sp.gov.br");
-    } catch {}
-    if (labelSpan) labelSpan.textContent = "Copiado!";
+      await navigator.clipboard.writeText(email);
+      if (labelSpan) labelSpan.textContent = "Copiado!";
+    } catch {
+      window.location.href = `mailto:${email}`;
+      return;
+    }
     setTimeout(() => {
       if (labelSpan) labelSpan.textContent = "Copiar E-mail";
     }, 2200);
   });
 }
+
+/* =========================================================
+   11. LIGHTBOX DAS TELAS DO SCALLORA
+========================================================= */
+(function initShotLightbox() {
+  const lightbox = document.getElementById("shotLightbox");
+  const img = document.getElementById("lightboxImg");
+  const caption = document.getElementById("lightboxCaption");
+  const closeBtn = document.getElementById("lightboxClose");
+  const prevBtn = document.getElementById("lightboxPrev");
+  const nextBtn = document.getElementById("lightboxNext");
+  const frames = Array.from(document.querySelectorAll(".tcc-shot-frame"));
+  if (!lightbox || !frames.length) return;
+
+  const inertTargets = ["siteHeader", "main-content", "contato"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  let current = 0;
+  let lastTrigger = null;
+
+  function show(idx) {
+    current = (idx + frames.length) % frames.length;
+    const frame = frames[current];
+    const thumb = frame.querySelector("img");
+    const cap = frame.closest("figure")?.querySelector("figcaption");
+    img.src = frame.getAttribute("href");
+    img.alt = thumb ? thumb.alt : "";
+    caption.textContent = cap ? cap.textContent : "";
+  }
+
+  function open(idx, trigger) {
+    lastTrigger = trigger;
+    show(idx);
+    lightbox.hidden = false;
+    document.body.classList.add("modal-open");
+    inertTargets.forEach((el) => (el.inert = true));
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("modal-open");
+    inertTargets.forEach((el) => (el.inert = false));
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  frames.forEach((frame, idx) => {
+    frame.addEventListener("click", (e) => {
+      e.preventDefault();
+      open(idx, frame);
+    });
+  });
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => show(current - 1));
+  nextBtn.addEventListener("click", () => show(current + 1));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(current - 1);
+    else if (e.key === "ArrowRight") show(current + 1);
+    else if (e.key === "Tab") {
+      const focusables = [closeBtn, prevBtn, nextBtn].filter((b) => b.offsetParent !== null);
+      const i = focusables.indexOf(document.activeElement);
+      e.preventDefault();
+      const next = e.shiftKey ? i - 1 : i + 1;
+      focusables[(next + focusables.length) % focusables.length].focus();
+    }
+  });
+})();
 
 initDirectionalButtonFill();
 updateDynamicCounts();

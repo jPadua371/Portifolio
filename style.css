@@ -903,28 +903,6 @@ html.js .line-reveal {
   transition: transform 0.5s var(--ease-out-expo);
 }
 
-.portrait-stage:hover .portrait-img {
-  transform: scale(1.03) translateY(-3px);
-}
-
-.portrait-sheen {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(
-    320px circle at var(--px, 50%) var(--py, 50%),
-    rgba(255, 255, 255, 0.12),
-    transparent 65%
-  );
-}
-
-.portrait-stage:hover .portrait-sheen {
-  opacity: 1;
-}
-
 /* =========================================================
    FAIXA DE DISPONIBILIDADE
 ========================================================= */
@@ -1907,5 +1885,286 @@ html.js .reveal.is-visible {
 @media (max-width: 360px) {
   .hero-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* =========================================================
+   MELHORIAS: PROGRESSO DE SCROLL, FOTO, LIGHTBOX, VOLTAR AO TOPO
+========================================================= */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), #ffb27a);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+.hero-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-text-link:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
+/* Foto nova: busto mais alto e contorno de luz para destacar a camiseta preta */
+.portrait-img {
+  max-height: 560px;
+  margin: 0 auto;
+  filter:
+    drop-shadow(0 0 1px rgba(255, 150, 100, 0.45))
+    drop-shadow(0 0 18px rgba(255, 90, 31, 0.18))
+    drop-shadow(0 22px 34px rgba(0, 0, 0, 0.7));
+}
+
+.portrait-aura {
+  top: 14%;
+  width: 320px;
+  height: 320px;
+}
+
+.tag-bottom {
+  top: auto;
+  left: auto;
+  right: 16px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+}
+
+.portrait-stage:hover .tag-bottom {
+  transform: translate(-3px, 2px);
+  border-color: var(--accent);
+}
+
+.email-address {
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.email-address:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Voltar ao topo */
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(20, 20, 20, 0.9);
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out-expo), visibility 0.3s, background-color 0.2s ease, color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--accent);
+  color: #0a0a0a;
+}
+
+/* Lightbox das telas do TCC */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  background-color: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(12px);
+  animation: panelFadeIn 0.25s var(--ease-out-expo);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+@media (max-width: 960px) {
+  .nav-links,
+  .desktop-contact-btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .portrait-stage {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .portrait-img {
+    max-height: 440px;
+  }
+
+  .lightbox {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .lightbox {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   ACABAMENTO PROFISSIONAL
+========================================================= */
+/* Hierarquia: botão principal preenchido, secundário em contorno neutro */
+.btn-pill-primary {
+  --btn-bg: var(--accent);
+  --btn-fg: #0a0a0a;
+  --btn-fill: #ff7a45;
+  --btn-fg-hover: #0a0a0a;
+  --btn-border: var(--accent);
+  --btn-border-hover: #ff7a45;
+  box-shadow: 0 8px 24px rgba(255, 90, 31, 0.22);
+}
+
+.btn-pill-ghost {
+  --btn-border: rgba(255, 255, 255, 0.22);
+  --btn-fill: var(--text-primary);
+  --btn-fg-hover: #0a0a0a;
+  --btn-border-hover: var(--text-primary);
+}
+
+/* Palco da foto: fundo limpo, grade sutil e brilho quente atrás do retrato */
+.portrait-stage {
+  background:
+    radial-gradient(120% 80% at 50% 100%, rgba(255, 90, 31, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, #161616 0%, #0e0e0e 100%);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  padding-top: 2.5rem;
+}
+
+.portrait-stage:hover {
+  border-color: rgba(255, 90, 31, 0.4);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 90, 31, 0.12);
+}
+
+.portrait-aura {
+  top: 18%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(255, 90, 31, 0.32) 0%, rgba(255, 90, 31, 0) 70%);
+  filter: blur(40px);
+}
+
+.portrait-stage:hover .portrait-aura {
+  transform: translateX(-50%);
+}
+
+/* Só esmaece a base (corte na cintura); laterais ficam intactas */
+.portrait-picture {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 12%);
+  mask-image: linear-gradient(to top, transparent 0%, black 12%);
+}
+
+.portrait-img {
+  max-height: 580px;
+  transform: none;
+  transition: none;
+  filter:
+    drop-shadow(0 0 1px rgba(255, 160, 120, 0.35))
+    drop-shadow(0 24px 40px rgba(0, 0, 0, 0.6));
+}
+
+/* Títulos de seção com rótulo mais discreto */
+.section-header .mono-label:first-child {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+
+/* Cartões com profundidade suave e consistente */
+.tcc-card,
+.tool-card,
+.cert-card {
+  background: linear-gradient(180deg, #1a1a1a 0%, #151515 100%);
+}
+
+.tcc-card:hover,
+.tool-card:hover,
+.cert-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+::selection {
+  background: rgba(255, 90, 31, 0.35);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .portrait-img {
+    max-height: 460px;
   }
 }

@@ -7,8 +7,6 @@
   <meta name="description" content="Portfólio de João Pedro De Padua — Desenvolvedor Front-End em formação (Etec Pref. Alberto Feres) e desenvolvedor front-end do Scallora, plataforma de gestão, mineração e automação para afiliados." />
   <title>João Pedro De Padua — Portfólio</title>
 
-  <link rel="canonical" href="https://SEU-DOMINIO.com/" />
-
   <!-- Favicon SVG inline -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Ccircle cx='49' cy='46' r='6' fill='%23ff5a1f'/%3E%3Ctext x='11' y='44' font-family='sans-serif' font-weight='800' font-size='28' fill='%23f5f5f5'%3EJP%3C/text%3E%3C/svg%3E" />
 
@@ -17,7 +15,6 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="João Pedro De Padua — Portfólio" />
   <meta property="og:description" content="Desenvolvedor Front-End em formação (Etec Pref. Alberto Feres). TCC Scallora — Plataforma de Gestão, Mineração e Automação para Afiliados, certificações e vivências." />
-  <meta property="og:url" content="https://SEU-DOMINIO.com/" />
   <meta property="og:image" content="foto-perfil.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="João Pedro De Padua — Portfólio" />
@@ -49,6 +46,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
   </noscript>
 
+  <link rel="preload" as="image" href="foto-perfil.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="style.css" />
 
   <!-- Dados Estruturados JSON-LD -->
@@ -60,7 +58,7 @@
         "@type": "Person",
         "name": "João Pedro De Padua",
         "jobTitle": "Desenvolvedor Front-End em formação",
-        "email": "mailto:joaopedro.padua@aluno.cps.sp.gov.br",
+        "email": "mailto:joao.padua@aluno.cps.sp.gov.br",
         "alumniOf": {
           "@type": "EducationalOrganization",
           "name": "Etec Pref. Alberto Feres"
@@ -107,6 +105,7 @@
        HEADER MINIMALISTA
   ========================================================= -->
   <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#hero" class="brand magnetic" aria-label="Início — João Pedro De Padua">
         <span class="brand-dot" aria-hidden="true"></span>
@@ -217,12 +216,19 @@
             <a href="#vivencias" class="btn-pill btn-pill-ghost">
               <span class="btn-text">Vivências &amp; Mentorias</span>
             </a>
+            <a href="curriculo2026.pdf.pdf" target="_blank" rel="noopener noreferrer" class="hero-text-link">
+              Currículo (PDF) &nearr;
+            </a>
           </div>
 
           <div class="hero-stats hero-anim" style="--delay: 0.66s;">
             <div class="stat-item">
               <span class="stat-num" id="statExperiencesCount">20</span>
               <span class="mono-label muted">Mentorias &amp; Visitas</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="statCompaniesCount">04</span>
+              <span class="mono-label muted">Empresas Parceiras</span>
             </div>
             <div class="stat-item">
               <span class="stat-num" id="statCertificatesCount">03</span>
@@ -260,19 +266,23 @@
 
             <span class="floating-tag tag-top mono-label" aria-hidden="true">&lt;FRONT-END /&gt;</span>
 
+            <span class="floating-tag tag-bottom mono-label" aria-hidden="true">
+              <span class="pulse-dot"></span> Dev Front-End &bull; Scallora
+            </span>
+
             <picture class="portrait-picture">
+              <source srcset="foto-perfil.webp" type="image/webp" />
               <img
                 src="foto-perfil.png"
-                alt="Retrato de João Pedro De Padua"
-                width="480"
-                height="540"
+                alt="Foto de João Pedro De Padua, de camiseta preta, segurando o celular"
+                width="900"
+                height="1300"
                 fetchpriority="high"
                 decoding="async"
                 class="portrait-img"
               />
             </picture>
 
-            <div class="portrait-sheen" id="portraitSheen" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -772,7 +782,7 @@
         <div class="footer-contact-primary">
           <span class="mono-label muted">E-mail institucional &amp; contato direto</span>
           <div class="email-copy-row">
-            <span class="email-address">joaopedro.padua@aluno.cps.sp.gov.br</span>
+            <a href="mailto:joao.padua@aluno.cps.sp.gov.br" class="email-address">joao.padua@aluno.cps.sp.gov.br</a>
             <button type="button" class="btn-pill btn-pill-ghost" id="copyEmailBtn">
               <span class="btn-text">Copiar E-mail</span>
             </button>
@@ -852,6 +862,27 @@
       </div>
     </div>
   </div>
+
+  <!-- Lightbox das telas do Scallora -->
+  <div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela" hidden>
+    <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Fechar visualização">
+      <span class="btn-text" aria-hidden="true">&times;</span>
+    </button>
+    <button type="button" class="icon-btn lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Tela anterior">
+      <span class="btn-text" aria-hidden="true">&larr;</span>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" decoding="async" />
+      <figcaption class="mono-label muted" id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="icon-btn lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima tela">
+      <span class="btn-text" aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+    <span aria-hidden="true">&uarr;</span>
+  </a>
 
   <script src="script.js"></script>
 </body>
