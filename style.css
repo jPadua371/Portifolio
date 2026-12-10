@@ -2168,3 +2168,181 @@ html.js .reveal.is-visible {
     max-height: 460px;
   }
 }
+
+/* =========================================================
+   MODO CLARO / ESCURO (TROCA COM ANIMAÇÃO DE PREENCHIMENTO)
+========================================================= */
+:root[data-theme="light"] {
+  --bg-primary: #f5f3ef;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #141414;
+  --text-secondary: #55555e;
+  --accent: #d9480f;
+  --accent-soft: rgba(217, 72, 15, 0.1);
+  --border-subtle: rgba(20, 20, 20, 0.12);
+  --focus-ring: #d9480f;
+  color-scheme: light;
+}
+
+:root[data-theme="light"] .site-header.is-scrolled {
+  background-color: rgba(245, 243, 239, 0.88);
+}
+
+:root[data-theme="light"] .mobile-nav-drawer {
+  background-color: rgba(245, 243, 239, 0.97);
+}
+
+:root[data-theme="light"] .hamburger-bars span {
+  background-color: var(--text-primary);
+}
+
+:root[data-theme="light"] .tcc-hero-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8f6f2 100%);
+  border-color: var(--border-subtle);
+}
+
+:root[data-theme="light"] .tcc-team-box,
+:root[data-theme="light"] .team-member,
+:root[data-theme="light"] .marketplace-chip {
+  background-color: rgba(20, 20, 20, 0.03);
+  border-color: var(--border-subtle);
+}
+
+:root[data-theme="light"] .team-member-highlight {
+  background-color: var(--accent-soft);
+  border-color: rgba(217, 72, 15, 0.45);
+}
+
+:root[data-theme="light"] .tcc-card,
+:root[data-theme="light"] .tool-card,
+:root[data-theme="light"] .cert-card {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="light"] .tcc-card:hover,
+:root[data-theme="light"] .tool-card:hover,
+:root[data-theme="light"] .cert-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="light"] .cert-card-thumb,
+:root[data-theme="light"] .cert-doc-preview {
+  background: #f1eee9;
+}
+
+:root[data-theme="light"] .btn-pill-ghost {
+  --btn-border: rgba(20, 20, 20, 0.25);
+  --btn-fill: #141414;
+  --btn-fg-hover: #f5f3ef;
+  --btn-border-hover: #141414;
+}
+
+:root[data-theme="light"] .back-to-top {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme="light"] .back-to-top:hover {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .hero-spotlight {
+  background: radial-gradient(650px circle at var(--mx, 68%) var(--my, 42%), rgba(217, 72, 15, 0.09), transparent 65%);
+}
+
+/* Palco da foto no modo claro: fundo creme quente com brilho laranja */
+:root[data-theme="light"] .portrait-stage {
+  background:
+    radial-gradient(120% 80% at 50% 100%, rgba(255, 120, 60, 0.38) 0%, transparent 62%),
+    linear-gradient(180deg, #fffaf5 0%, #f3e9df 100%);
+  border-color: rgba(20, 20, 20, 0.1);
+  box-shadow: 0 30px 70px rgba(80, 40, 10, 0.14);
+}
+
+:root[data-theme="light"] .portrait-aura {
+  background: radial-gradient(circle, rgba(255, 110, 50, 0.4) 0%, rgba(255, 110, 50, 0) 70%);
+}
+
+:root[data-theme="light"] .marquee-track {
+  -webkit-text-stroke-color: rgba(217, 72, 15, 0.45);
+}
+
+:root[data-theme="light"] .marquee-row-2 .marquee-track {
+  color: rgba(217, 72, 15, 0.1);
+}
+
+:root[data-theme="light"] .floating-tag {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(20, 20, 20, 0.1);
+}
+
+:root[data-theme="light"] .portrait-img {
+  filter:
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.6))
+    drop-shadow(0 24px 36px rgba(60, 30, 10, 0.28));
+}
+
+/* Botão de tema */
+.theme-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  overflow: hidden;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.theme-toggle svg {
+  position: absolute;
+  transition: transform 0.5s var(--ease-out-expo), opacity 0.3s ease;
+}
+
+.theme-toggle .icon-moon {
+  transform: translateY(140%) rotate(-40deg);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  transform: translateY(-140%) rotate(40deg);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  transform: none;
+  opacity: 1;
+}
+
+/* Animação de preenchimento circular (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9998;
+}
+
+/* Fallback sem View Transitions: transição suave de cores */
+html.theme-fading,
+html.theme-fading * {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
+}
+
+/* Rolagem suave: compensa o header fixo nos links de âncora */
+section[id],
+footer[id] {
+  scroll-margin-top: 80px;
+}

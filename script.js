@@ -1204,6 +1204,141 @@ if (copyEmailBtn) {
   });
 })();
 
+/* =========================================================
+   12. MODO CLARO / ESCURO COM ANIMAÇÃO DE PREENCHIMENTO
+========================================================= */
+(function initThemeToggle() {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  const root = document.documentElement;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function syncUi() {
+    const isLight = root.dataset.theme === "light";
+    btn.setAttribute("aria-pressed", String(isLight));
+    btn.setAttribute("aria-label", isLight ? "Ativar modo escuro" : "Ativar modo claro");
+    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f5f3ef" : "#0a0a0a");
+  }
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch {}
+    syncUi();
+  }
+
+  btn.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+
+    if (!document.startViewTransition || prefersReduced) {
+      root.classList.add("theme-fading");
+      applyTheme(next);
+      setTimeout(() => root.classList.remove("theme-fading"), 450);
+      return;
+    }
+
+    // O novo tema "preenche" a tela em círculo, a partir do botão
+    const rect = btn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    });
+  });
+
+  syncUi();
+})();
+
+/* =========================================================
+   13. ROLAGEM SUAVE COM INÉRCIA (MOUSE/TRACKPAD) + ÂNCORAS
+========================================================= */
+(function initSmoothScroll() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+  if (prefersReduced) return;
+
+  const header = document.getElementById("siteHeader");
+  const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+  let current = window.scrollY;
+  let target = current;
+  let rafId = null;
+  let ease = 0.1;
+
+  function step() {
+    current += (target - current) * ease;
+    if (Math.abs(target - current) < 0.5) current = target;
+    window.scrollTo({ top: current, behavior: "instant" });
+    rafId = current === target ? null : requestAnimationFrame(step);
+  }
+
+  function scrollToY(y, easing = 0.1) {
+    target = Math.max(0, Math.min(maxScroll(), y));
+    ease = easing;
+    if (!rafId) {
+      current = window.scrollY;
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  // Elemento que ainda consegue rolar por conta própria (modal, abas, listas)
+  function canScrollInside(el, dy) {
+    while (el && el !== document.body && el !== document.documentElement) {
+      const style = getComputedStyle(el);
+      if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) {
+        if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  if (isFinePointer) {
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.defaultPrevented || document.body.classList.contains("modal-open")) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (canScrollInside(e.target, e.deltaY)) return;
+        e.preventDefault();
+        const factor = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1;
+        if (!rafId) target = window.scrollY;
+        scrollToY(target + e.deltaY * factor, 0.1);
+      },
+      { passive: false }
+    );
+
+    // Teclado, barra de rolagem etc.: mantém o alvo sincronizado
+    window.addEventListener("scroll", () => {
+      if (!rafId) current = target = window.scrollY;
+    }, { passive: true });
+  }
+
+  // Links internos (#secao) com rolagem suave e compensação do header
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    const id = link.getAttribute("href");
+    if (id === "#" || link.closest(".skip-link, .lightbox, .modal-backdrop")) return;
+    const section = document.querySelector(id);
+    if (!section) return;
+    e.preventDefault();
+
+    // Espera o menu mobile fechar (libera o body) antes de rolar
+    requestAnimationFrame(() => {
+      const offset = (header ? header.offsetHeight : 0) - 1;
+      const y = section.getBoundingClientRect().top + window.scrollY - (id === "#hero" ? 0 : offset);
+      scrollToY(y, 0.085);
+      history.pushState(null, "", id);
+    });
+  });
+})();
+
 initDirectionalButtonFill();
 updateDynamicCounts();
 renderCertificates();
