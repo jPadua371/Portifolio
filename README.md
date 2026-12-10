@@ -22,6 +22,23 @@ Site pessoal com minha trajetória no curso de Análise e Desenvolvimento de Sis
 
 Site estático, sem framework, com animações de entrada, menu responsivo para celular e dados estruturados (Schema.org) para SEO.
 
+## 📁 Estrutura
+
+```
+├── index.html                 # página principal
+├── css/
+│   └── style.css              # estilos (tema escuro/claro, responsivo)
+├── js/
+│   └── script.js              # dados das vivências/certificados e interações
+└── assets/
+    ├── img/
+    │   ├── perfil/            # foto de perfil (PNG + WebP)
+    │   ├── scallora/          # telas do TCC Scallora
+    │   ├── vivencias/         # fotos das mentorias e visitas técnicas
+    │   └── certificados/      # imagens dos certificados
+    └── docs/                  # currículo e certificados em PDF
+```
+
 ## ▶️ Como rodar
 
 Basta abrir o `index.html` no navegador, ou usar a extensão Live Server do VS Code.

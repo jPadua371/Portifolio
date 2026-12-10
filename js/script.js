@@ -9,7 +9,7 @@ const experiencesData = [
     title: "Sobre a DevCoffee & Fundadores",
     category: "DevCoffee • Empresa Parceira",
     year: "Desde 2006",
-    cover: "visita.png",
+    cover: "assets/img/vivencias/visita.png",
     coverAlt: "Apresentação institucional da DevCoffee e seus fundadores",
     description:
       "Sediada em Leme (SP), às margens da Rodovia Anhanguera, a DevCoffee atua desde 2006 no desenvolvimento de sistemas de gestão empresarial, destacando-se pela plataforma online BrERP. Fundada por Bruno Luis Ferreira e Murilo Habermann Torquato, firmou parceria com o Centro Paula Souza (CPS) e a Etec para aproximar os estudantes do mercado de tecnologia.",
@@ -26,7 +26,7 @@ const experiencesData = [
     title: "1ª Mentoria DevCoffee — Apresentação & Contexto",
     category: "DevCoffee • Mentoria 01",
     year: "25/04/2024",
-    cover: "visita2.png",
+    cover: "assets/img/vivencias/visita2.png",
     coverAlt: "Turma reunida na sala de aula durante a primeira mentoria da DevCoffee",
     description:
       "Encontro inicial com Matheus Montoan e Matheus Marcelino, representantes da DevCoffee. Conhecemos a história da empresa, seus principais serviços, planos futuros e o contexto profissional em que o nosso projeto seria desenvolvido.",
@@ -43,7 +43,7 @@ const experiencesData = [
     title: "2ª Mentoria DevCoffee — Cargos de uma Software House",
     category: "DevCoffee • Mentoria 02",
     year: "06/09/2024",
-    cover: "visita.png",
+    cover: "assets/img/vivencias/visita.png",
     coverAlt: "Mentores da DevCoffee explicando os cargos de uma software house aos alunos",
     description:
       "Com a presença de Matheus Marcelino e José Leite, conhecemos os diferentes cargos e funções de uma software house, compreendendo as responsabilidades de cada profissional e sua importância na equipe.",
@@ -60,7 +60,7 @@ const experiencesData = [
     title: "1ª Mentoria Fundação Iochpe — Escolha do Curso AMS & Apoio",
     category: "Fundação Iochpe • Mentoria 01",
     year: "06/09/2024",
-    cover: "visita9.png",
+    cover: "assets/img/vivencias/visita9.png",
     coverAlt: "Roda de conversa da turma AMS com representantes da Fundação Iochpe",
     description:
       "Bate-papo com os alunos sobre os motivos que levaram cada um a escolher o curso AMS e suas expectativas em relação à formação. Também conhecemos a história e ações da Fundação Iochpe e recebemos a notícia da doação que proporcionou a viagem técnica da turma.",
@@ -77,7 +77,7 @@ const experiencesData = [
     title: "3ª Mentoria DevCoffee — Formação das Equipes",
     category: "DevCoffee • Mentoria 03",
     year: "11/09/2024",
-    cover: "visita17.png",
+    cover: "assets/img/vivencias/visita17.png",
     coverAlt: "Estudantes organizados em equipes multidisciplinares na mentoria da DevCoffee",
     description:
       "Organização dos grupos de quatro integrantes, unindo dois alunos de Administração e dois de Desenvolvimento de Sistemas, para iniciar o brainstorming e o planejamento colaborativo do projeto ao longo do curso.",
@@ -94,7 +94,7 @@ const experiencesData = [
     title: "4ª Mentoria DevCoffee — Dinâmica Cliente & Fornecedor",
     category: "DevCoffee • Mentoria 04",
     year: "24/09/2024",
-    cover: "visita9.png",
+    cover: "assets/img/vivencias/visita9.png",
     coverAlt: "Equipes realizando dinâmica prática de cliente e fornecedor em sala",
     description:
       "Retomada dos grupos formados na mentoria anterior para troca de ideias com as equipes parceiras. Cada grupo atuou como cliente do outro, apresentando necessidades e expectativas para orientar o planejamento.",
@@ -111,7 +111,7 @@ const experiencesData = [
     title: "5ª Mentoria DevCoffee — Especificação de Requisitos",
     category: "DevCoffee • Mentoria 05",
     year: "07/10/2024",
-    cover: "visita10.png",
+    cover: "assets/img/vivencias/visita10.png",
     coverAlt: "Desenvolvedor orientando alunos na especificação de requisitos de software",
     description:
       "Sob orientação do desenvolvedor José, elaboramos perguntas sobre especificação de requisitos e as encaminhamos ao grupo parceiro, além de recebermos perguntas da outra equipe para responder na aula seguinte.",
@@ -128,7 +128,7 @@ const experiencesData = [
     title: "6ª Mentoria DevCoffee — Acompanhamento & Evolução",
     category: "DevCoffee • Mentoria 06",
     year: "22/10/2024",
-    cover: "visita11.png",
+    cover: "assets/img/vivencias/visita11.png",
     coverAlt: "Acompanhamento do progresso dos grupos durante mentoria da DevCoffee",
     description:
       "Reunião com a DevCoffee para dar sequência ao trabalho em grupo, retomar atividades pendentes e organizar as próximas etapas colocando em prática as orientações já recebidas.",
@@ -145,7 +145,7 @@ const experiencesData = [
     title: "7ª Mentoria DevCoffee — Documento de Requisitos",
     category: "DevCoffee • Mentoria 07",
     year: "07/11/2024",
-    cover: "visita16.png",
+    cover: "assets/img/vivencias/visita16.png",
     coverAlt: "Alunos redigindo o Documento de Requisitos com apoio dos mentores",
     description:
       "Aprofundamento nas necessidades e expectativas do cliente e início da elaboração formal do Documento de Requisitos, registrando funcionalidades e características essenciais do produto.",
@@ -162,7 +162,7 @@ const experiencesData = [
     title: "Visita Técnica IBM (Parte 1) — Cultura & Bem-Estar",
     category: "IBM Brasil • Visita Técnica",
     year: "22/11/2024",
-    cover: "visita5.png",
+    cover: "assets/img/vivencias/visita5.png",
     coverAlt: "Turma visitando as áreas de convivência e bem-estar na unidade da IBM",
     description:
       "Acompanhados por Bruna, conhecemos os ambientes da IBM e sua cultura organizacional voltada ao bem-estar dos colaboradores, incluindo áreas de massagem, refeitórios, pebolim e o boneco de boxe Boby.",
@@ -179,7 +179,7 @@ const experiencesData = [
     title: "Visita Técnica IBM (Parte 2) — Palestra sobre Inteligência Artificial",
     category: "IBM Brasil • Palestra IA",
     year: "22/11/2024",
-    cover: "visita4.png",
+    cover: "assets/img/vivencias/visita4.png",
     coverAlt: "Palestra técnica sobre Inteligência Artificial no auditório da IBM",
     description:
       "Segunda palestra conduzida por Igor, discutindo os benefícios, aplicações práticas e riscos do uso da Inteligência Artificial, gerando reflexão sobre responsabilidade e ética na tecnologia.",
@@ -196,7 +196,7 @@ const experiencesData = [
     title: "Visita Técnica IBM (Parte 3) — Carreiras & Encerramento",
     category: "IBM Brasil • Carreiras",
     year: "22/11/2024",
-    cover: "visita3.png",
+    cover: "assets/img/vivencias/visita3.png",
     coverAlt: "Foto oficial da turma no encerramento da visita técnica à IBM",
     description:
       "Bate-papo final sobre oportunidades profissionais, programas de entrada e benefícios corporativos oferecidos pela IBM, encerrando a viagem técnica com parada em Hortolândia.",
@@ -213,7 +213,7 @@ const experiencesData = [
     title: "8ª Mentoria DevCoffee — Reformulação de Requisitos",
     category: "DevCoffee • Mentoria 08",
     year: "25/11/2024",
-    cover: "visita13.png",
+    cover: "assets/img/vivencias/visita13.png",
     coverAlt: "Revisão e reformulação do Documento de Requisitos em sala de aula",
     description:
       "Discussão das observações feitas pelo cliente e reformulação do Documento de Requisitos, aplicando ajustes e revisando informações para garantir total clareza e precisão técnica.",
@@ -230,7 +230,7 @@ const experiencesData = [
     title: "1ª Mentoria DevCoffee 2025 — Modelo Software House",
     category: "DevCoffee • Mentoria 2025",
     year: "20/05/2025",
-    cover: "visita14.png",
+    cover: "assets/img/vivencias/visita14.png",
     coverAlt: "Encontro de retomada das mentorias DevCoffee em 2025",
     description:
       "Retomada das mentorias em 2025 com informações sobre a atualização de marca da empresa e aprofundamento sobre o funcionamento de uma software house e as etapas de entrega de software.",
@@ -247,7 +247,7 @@ const experiencesData = [
     title: "2ª Mentoria DevCoffee 2025 — Prototipação no Figma",
     category: "DevCoffee • UI Design & Figma",
     year: "25/06/2025",
-    cover: "visita15.png",
+    cover: "assets/img/vivencias/visita15.png",
     coverAlt: "Oficina prática de prototipação de interfaces no Figma",
     description:
       "Oficina prática da ferramenta Figma para criação de protótipos e desenvolvimento visual de sistemas e aplicativos, onde começamos a construir o protótipo navegável do nosso projeto.",
@@ -264,7 +264,7 @@ const experiencesData = [
     title: "2ª Mentoria Fundação Iochpe — Resolução de Conflitos & Soft Skills",
     category: "Fundação Iochpe • Mentoria 02",
     year: "04/09/2026",
-    cover: "visita16.png",
+    cover: "assets/img/vivencias/visita16.png",
     coverAlt: "Dinâmica em grupo sobre resolução de conflitos e habilidades emocionais",
     description:
       "Palestra dinâmica sobre resolução de conflitos e habilidades emocionais. Participamos de uma atividade prática dividida em três equipes (iniciar assuntos, manter harmonia e provocar discordâncias), seguida por trios que exercitaram empatia, diálogo e escuta ativa.",
@@ -281,7 +281,7 @@ const experiencesData = [
     title: "1ª Mentoria Tebe — Alinhamento & Liderança",
     category: "Tebe • Mentoria 01",
     year: "04/09/2026",
-    cover: "visita7.png",
+    cover: "assets/img/vivencias/visita7.png",
     coverAlt: "Equipe da Tebe apresentando o desafio do projeto para a turma",
     description:
       "Visita da empresa Tebe apresentando seus objetivos, serviços e expectativas para o projeto da turma. Conhecemos os profissionais responsáveis pelo acompanhamento: Matheus Nard, Marco (CEO) e Marcos.",
@@ -298,7 +298,7 @@ const experiencesData = [
     title: "2ª Mentoria Tebe — Sensores IoT & Introdução ao GitHub",
     category: "Tebe • Mentoria 02",
     year: "18/09/2026",
-    cover: "visita20.png",
+    cover: "assets/img/vivencias/visita20.png",
     coverAlt: "Registro da 2ª mentoria da Tebe sobre sensores IoT e GitHub",
     description:
       "Encontro com dois estagiários recém-contratados, instalação prática de sensores preventivos de falhas em equipamentos (ar-condicionado) e apresentação do GitHub com criação de repositórios em duplas.",
@@ -315,7 +315,7 @@ const experiencesData = [
     title: "3ª Mentoria Tebe — Versionamento Local com GitHub",
     category: "Tebe • Mentoria 03",
     year: "02/10/2026",
-    cover: "visita8.png",
+    cover: "assets/img/vivencias/visita8.png",
     coverAlt: "Registro da 3ª mentoria da Tebe sobre versionamento local no GitHub",
     description:
       "Continuidade do aprendizado sobre GitHub, aprendendo a manusear o repositório criado anteriormente e integrá-lo diretamente ao computador com orientação passo a passo de Matheus Nard e Marcos.",
@@ -332,7 +332,7 @@ const experiencesData = [
     title: "4ª Mentoria Tebe — Entrega Oficial & Avaliação do Projeto",
     category: "Tebe • Mentoria 04",
     year: "28/10/2026",
-    cover: "visita7.png",
+    cover: "assets/img/vivencias/visita7.png",
     coverAlt: "Registro da 4ª mentoria da Tebe na entrega oficial do projeto",
     description:
       "Entrega oficial do projeto desenvolvido pela equipe, esclarecimento de dúvidas técnicas e recebimento de orientações práticas da Tebe para identificação de melhorias, correção de erros e refinamento final.",
@@ -355,8 +355,8 @@ const certificatesData = [
     desc: "Certificação de conclusão na trilha Introdução a React.js, com foco em componentes, estado, propriedades e construção de interfaces web modernas, apoiada pelo Ministério da Ciência, Tecnologia e Inovação.",
     hours: "Carga Horária: 30 horas",
     date: "Campinas, 27 de março de 2025",
-    image: "certificdo.png",
-    fileUrl: "certificdo.png",
+    image: "assets/img/certificados/certificado-react.png",
+    fileUrl: "assets/img/certificados/certificado-react.png",
     fileLabel: "Ver certificado (Imagem)"
   },
   {
@@ -366,8 +366,8 @@ const certificatesData = [
     desc: "Concluído com sucesso o curso Fundamentos do Python 1, abordando sintaxe básica, tipos de dados, estruturas de controle, funções e lógica de programação em Python.",
     hours: "Cert ID: 15961357-d9a8-4b4d-a669-09061d4b97ab",
     date: "Concluído em 18 de novembro de 2026",
-    image: "certificado-python1.png",
-    fileUrl: "Python_Essentials_1_certificate_joaopadua7-gmail-com_15961357-d9a8-4b4d-a669-09061d4b97ab.pdf",
+    image: "assets/img/certificados/certificado-python1.png",
+    fileUrl: "assets/docs/certificado-python-essentials-1.pdf",
     fileLabel: "Ver certificado (PDF)"
   },
   {
@@ -377,8 +377,8 @@ const certificatesData = [
     desc: "Concluído com sucesso o curso Fundamentos de Python 2, aprofundando em módulos, pacotes, programação orientada a objetos (POO), exceções e manipulação de arquivos.",
     hours: "Cert ID: 185f4bef-78ae-488a-9bd3-3c5c5e831a43",
     date: "Concluído em 18 de novembro de 2026",
-    image: "certificado-python2.png",
-    fileUrl: "Python_Essentials_2_certificate_joaopadua7-gmail-com_185f4bef-78ae-488a-9bd3-3c5c5e831a43.pdf",
+    image: "assets/img/certificados/certificado-python2.png",
+    fileUrl: "assets/docs/certificado-python-essentials-2.pdf",
     fileLabel: "Ver certificado (PDF)"
   }
 ];
